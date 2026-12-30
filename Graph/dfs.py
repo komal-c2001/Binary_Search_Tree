@@ -1,13 +1,12 @@
 graph = {
-    'A': ['B', 'C'],
-    'B': ['A', 'D', 'E'],
-    'C': ['A', 'F'],
-    'D': ['B'],
-    'E': ['B'],
-    'F': ['C', 'G'],
-    'G': ['F']
+    'A': ['B', 'C','D'],
+    'B': ['A','C','D', 'F'],
+    'C': ['A', 'B','D'],
+    'D': ['A','B','C','G'],
+    'E': ['F','G'],
+    'F': ['E','B','G'],
+    'G': ['E','F','D']
 }
-
 visited = set()
 
 def dfs(node):
@@ -18,4 +17,4 @@ def dfs(node):
         for neighbour in graph[node]:
             dfs(neighbour)
 
-dfs('A')
+dfs('E')
